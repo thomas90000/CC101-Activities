@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCDC TaskTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!--
+  HCDC TaskTrack: Student Academic Task Manager
+  Course/Section: __________________
+  Group Members:
+    1. __________________
+    2. __________________
+    3. __________________
+    4. __________________
+-->
+<body>
+  <header class="site-header">
+    <h1>HCDC TaskTrack</h1>
+    <p>Keep every assignment, quiz, and exam in one place.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Dashboard -->
+    <section class="dashboard" aria-label="Task dashboard">
+      <div class="stat">
+        <span class="stat-number" id="totalCount">0</span>
+        <span class="stat-label">Total Academic Tasks</span>
+      </div>
+      <div class="stat stat-pending">
+        <span class="stat-number" id="pendingCount">0</span>
+        <span class="stat-label">Pending Tasks</span>
+      </div>
+      <div class="stat stat-done">
+        <span class="stat-number" id="completedCount">0</span>
+        <span class="stat-label">Completed Tasks</span>
+      </div>
+    </section>
+
+    <!-- Add Task Form -->
+    <section class="panel" aria-label="Add a task">
+      <h2>Add a task</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="taskTitle">Task title</label>
+          <input type="text" id="taskTitle" placeholder="e.g., JavaScript Activity 1">
+        </div>
+        <div class="field">
+          <label for="taskSubject">Subject name</label>
+          <input type="text" id="taskSubject" list="subjectList" placeholder="e.g., Web Development">
+          <datalist id="subjectList">
+            <option value="Web Development"></option>
+            <option value="Data Structures"></option>
+            <option value="Database Management"></option>
+            <option value="Computer Programming"></option>
+            <option value="Gender and Society"></option>
+            <option value="Discrete Mathematics"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="taskType">Task type</label>
+          <select id="taskType">
+            <option value="">Select a type</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Examination">Examination</option>
+            <option value="Project">Project</option>
+            <option value="Laboratory Activity">Laboratory Activity</option>
+          </select>
+        </div>
+      </div>
+      <p class="error" id="errorMessage" role="alert"></p>
+      <button type="button" id="addBtn" class="btn btn-primary">Add Task</button>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters" aria-label="Filter tasks">
+      <button type="button" class="filter-btn active" data-filter="all">All Tasks</button>
+      <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </section>
+
+    <!-- Task List -->
+    <section aria-label="Task list">
+      <ul class="task-list" id="taskList"></ul>
+      <p class="empty" id="emptyMessage"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
